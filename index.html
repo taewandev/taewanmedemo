@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO 메타 -->
+  <title>Taewan Kim — 개발자 이력서</title>
+  <meta name="description" content="Taewan Kim의 개발자 웹 이력서. 백엔드/클라우드 개발자, 기술 스택과 경력, 프로젝트를 소개합니다." />
+  <meta name="author" content="Taewan Kim" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taewan Kim — 개발자 이력서" />
+  <meta property="og:description" content="백엔드/클라우드 개발자 Taewan Kim의 웹 이력서" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <!-- 초기 다크모드 반영 (깜빡임 방지: 렌더 전 클래스 결정) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (stored === "dark" || (!stored && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // 브랜드 accent 1색 (인디고 계열)
+            brand: {
+              light: "#6366f1",
+              DEFAULT: "#4f46e5",
+              dark: "#4338ca",
+            },
+          },
+          fontFamily: {
+            sans: [
+              "-apple-system", "BlinkMacSystemFont", "Apple SD Gothic Neo",
+              "Pretendard", "Segoe UI", "Roboto", "sans-serif",
+            ],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 font-sans antialiased">
+
+  <!-- ===== 헤더 / 네비게이션 ===== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-bold text-lg tracking-tight text-brand dark:text-brand-light">TK</a>
+
+      <ul class="hidden sm:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#about" class="hover:text-brand dark:hover:text-brand-light transition-colors">소개</a></li>
+        <li><a href="#skills" class="hover:text-brand dark:hover:text-brand-light transition-colors">기술</a></li>
+        <li><a href="#experience" class="hover:text-brand dark:hover:text-brand-light transition-colors">경력</a></li>
+        <li><a href="#projects" class="hover:text-brand dark:hover:text-brand-light transition-colors">프로젝트</a></li>
+        <li><a href="#education" class="hover:text-brand dark:hover:text-brand-light transition-colors">학력</a></li>
+      </ul>
+
+      <!-- 다크모드 토글 -->
+      <button id="theme-toggle" type="button" aria-label="다크모드 전환"
+        class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+        <!-- 해 (라이트일 때 표시) -->
+        <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <!-- 달 (다크일 때 표시) -->
+        <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 pt-16">
+
+    <!-- ===== 히어로 ===== -->
+    <section id="hero" class="min-h-[80vh] flex flex-col justify-center items-center text-center gap-6 py-16">
+      <!-- 프로필 이니셜 아바타 (이미지 파일 대신 CSS 원형) -->
+      <div class="w-28 h-28 rounded-full bg-gradient-to-br from-brand-light to-brand-dark flex items-center justify-center text-white text-4xl font-bold shadow-lg select-none">
+        TK
+      </div>
+      <div class="space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Taewan Kim</h1>
+        <p class="text-xl text-brand dark:text-brand-light font-medium">백엔드 · 클라우드 개발자</p>
+        <p class="max-w-xl text-slate-600 dark:text-slate-400">
+          안정적인 서비스와 확장 가능한 클라우드 인프라를 만드는 것을 좋아합니다.
+        </p>
+      </div>
+
+      <!-- SNS 링크 (히어로) -->
+      <ul class="flex items-center gap-4" aria-label="소셜 링크">
+        <li>
+          <a href="mailto:iamtaewan@gmail.com" aria-label="이메일 보내기"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/username" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://blog.example.com" target="_blank" rel="noopener noreferrer" aria-label="블로그"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="py-16 reveal">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-8 h-1 bg-brand rounded-full"></span>소개
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+        5년 차 백엔드 개발자로 대규모 트래픽을 다루는 API 서버와 클라우드 인프라를 설계·운영해 왔습니다.
+        문제의 본질을 파고들어 단순하고 견고한 해법을 찾는 것을 즐기며, 팀과의 협업과 지식 공유를 중요하게 생각합니다.
+        최근에는 OCI·AWS 기반의 서버리스 아키텍처와 관측 가능성(Observability)에 관심을 두고 있습니다.
+      </p>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="py-16 reveal">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-8 h-1 bg-brand rounded-full"></span>기술 스택
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h3 class="font-semibold mb-3 text-slate-700 dark:text-slate-200">언어</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Python</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">JavaScript</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Java</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Go</span>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h3 class="font-semibold mb-3 text-slate-700 dark:text-slate-200">프레임워크</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">FastAPI</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Django</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Node.js</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">React</span>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h3 class="font-semibold mb-3 text-slate-700 dark:text-slate-200">도구 · 인프라</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Docker</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">Kubernetes</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">OCI</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-light">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="py-16 reveal">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-8 h-1 bg-brand rounded-full"></span>경력
+      </h2>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-semibold text-lg">시니어 백엔드 개발자 · 테크 컴퍼니</h3>
+            <span class="text-sm text-slate-500 dark:text-slate-400">2022 — 현재</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+            <li>일 평균 1,000만 요청을 처리하는 결제 API 서버 설계 및 운영</li>
+            <li>모놀리식 서비스를 MSA로 전환해 배포 주기 3배 단축</li>
+            <li>관측 가능성 도구 도입으로 장애 대응 시간 40% 감소</li>
+          </ul>
+        </li>
+        <li class="timeline-item">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-semibold text-lg">백엔드 개발자 · 스타트업</h3>
+            <span class="text-sm text-slate-500 dark:text-slate-400">2019 — 2022</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+            <li>커머스 플랫폼의 주문·정산 시스템 신규 개발</li>
+            <li>CI/CD 파이프라인 구축으로 수동 배포 제거</li>
+            <li>데이터베이스 쿼리 최적화로 응답 속도 60% 개선</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="py-16 reveal">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-8 h-1 bg-brand rounded-full"></span>프로젝트
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col">
+          <h3 class="font-semibold text-lg mb-2">STT 웹 서비스</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm flex-1">
+            음성 녹음 파일을 클라우드 생성형 AI로 텍스트 변환하는 웹 앱. 대용량 파일 청킹과 병렬 처리를 구현했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Python</span>
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Streamlit</span>
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">OCI GenAI</span>
+          </div>
+          <a href="#" class="mt-4 text-sm font-medium text-brand dark:text-brand-light hover:underline">자세히 보기 →</a>
+        </article>
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col">
+          <h3 class="font-semibold text-lg mb-2">실시간 알림 플랫폼</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm flex-1">
+            수백만 사용자에게 실시간 푸시 알림을 전송하는 이벤트 기반 시스템. 메시지 큐로 안정적 전달을 보장합니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Go</span>
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Kafka</span>
+            <span class="px-2.5 py-0.5 rounded text-xs bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Redis</span>
+          </div>
+          <a href="#" class="mt-4 text-sm font-medium text-brand dark:text-brand-light hover:underline">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" class="py-16 reveal">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-8 h-1 bg-brand rounded-full"></span>학력 · 자격증
+      </h2>
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+          <div>
+            <h3 class="font-semibold">OO대학교 컴퓨터공학과</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">학사</p>
+          </div>
+          <span class="text-sm text-slate-500 dark:text-slate-400">2015 — 2019</span>
+        </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+          <div>
+            <h3 class="font-semibold">OCI Architect Associate</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Oracle 공인 자격증</p>
+          </div>
+          <span class="text-sm text-slate-500 dark:text-slate-400">2023</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-8">
+    <div class="max-w-4xl mx-auto px-6 py-10 flex flex-col items-center gap-6 text-center">
+      <!-- SNS 링크 (푸터, 히어로와 동일 세트) -->
+      <ul class="flex items-center gap-4" aria-label="소셜 링크">
+        <li>
+          <a href="mailto:iamtaewan@gmail.com" aria-label="이메일 보내기"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/username" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://blog.example.com" target="_blank" rel="noopener noreferrer" aria-label="블로그"
+            class="text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-brand-light transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <p class="text-sm text-slate-500 dark:text-slate-400">© 2026 Taewan Kim. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 버튼 -->
+  <button id="to-top" type="button" aria-label="맨 위로"
+    class="fixed bottom-6 right-6 p-3 rounded-full bg-brand text-white shadow-lg opacity-0 pointer-events-none transition-opacity hover:bg-brand-dark">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+</body>
+</html>

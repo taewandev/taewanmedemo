@@ -1,0 +1,84 @@
+/* ==========================================================================
+   커스텀 스타일 — Tailwind 유틸리티로 표현하기 번거로운 것만 담는다.
+   ========================================================================== */
+
+/* 고정 네비게이션(높이 4rem)에 앵커가 가리지 않도록 스크롤 오프셋 부여 */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* --------------------------------------------------------------------------
+   스크롤 페이드인: .reveal 요소는 처음엔 숨어 있다가
+   IntersectionObserver가 .is-visible을 붙이면 서서히 떠오른다. (js/main.js)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 모션 최소화 선호 시 애니메이션 제거 (접근성) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   경력 타임라인: 왼쪽 세로선 + 각 항목 앞의 점을 pseudo-element로 그린다.
+   -------------------------------------------------------------------------- */
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+/* 세로 연결선 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem; /* 점의 중심에 맞춤 */
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: rgb(203 213 225); /* slate-300 */
+}
+
+.dark .timeline::before {
+  background: rgb(51 65 85); /* slate-700 */
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 각 항목 앞의 점 */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: rgb(79 70 229); /* brand */
+  box-shadow: 0 0 0 4px rgb(248 250 252); /* slate-50, 선 위에 얹힌 느낌 */
+}
+
+.dark .timeline-item::before {
+  box-shadow: 0 0 0 4px rgb(15 23 42); /* slate-900 */
+}

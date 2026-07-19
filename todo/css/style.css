@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Todo 앱 커스텀 스타일
+   Tailwind CDN으로 부족한 부분만 보완한다.
+     1) 완료 항목 취소선/흐림
+     2) 필터 버튼 활성 상태
+     3) 항목 추가/삭제 전환
+   ========================================================================== */
+
+/* ---- 완료 항목 -------------------------------------------------------- */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: #9ca3af; /* gray-400 */
+}
+
+/* ---- 필터 버튼 활성 상태 ---------------------------------------------- */
+/* 기본 버튼은 회색, .is-active만 브랜드 색으로 강조한다. */
+.filter-btn {
+  color: #6b7280; /* gray-500 */
+}
+.filter-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.dark .filter-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.filter-btn.is-active {
+  background-color: #4f46e5; /* brand */
+  color: #ffffff;
+}
+.filter-btn.is-active:hover {
+  background-color: #4f46e5;
+}
+
+/* ---- 항목 등장 전환 --------------------------------------------------- */
+.todo-item {
+  animation: todo-in 0.18s ease-out;
+}
+
+@keyframes todo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 모션 최소화 선호 시 애니메이션 제거 */
+@media (prefers-reduced-motion: reduce) {
+  .todo-item {
+    animation: none;
+  }
+}
+
+/* ---- 인라인 수정 입력 ------------------------------------------------- */
+.todo-edit {
+  outline: none;
+  border-bottom: 1px solid #4f46e5;
+  background: transparent;
+}

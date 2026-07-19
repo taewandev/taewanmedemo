@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo — 할 일 관리</title>
+  <meta name="description" content="빌드 도구 없이 브라우저에서 바로 동작하는 바닐라 JS 할 일 관리 앱." />
+
+  <!-- 초기 다크모드 반영 (깜빡임 방지: 렌더 전 클래스 결정) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (stored === "dark" || (!stored && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              light: "#6366f1",
+              DEFAULT: "#4f46e5",
+              dark: "#4338ca",
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors">
+  <main class="mx-auto w-full max-w-xl px-4 py-8 sm:py-12">
+
+    <!-- 헤더: 제목 + 다크모드 토글 -->
+    <header class="mb-6 flex items-center justify-between">
+      <h1 class="text-2xl font-bold sm:text-3xl">📝 할 일</h1>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="다크모드 전환"
+        class="rounded-lg border border-gray-300 px-3 py-2 text-sm transition hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-800"
+      >
+        <span class="dark:hidden">🌙</span>
+        <span class="hidden dark:inline">☀️</span>
+      </button>
+    </header>
+
+    <!-- 입력 폼 -->
+    <form id="todo-form" class="mb-4 flex gap-2">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="할 일을 입력하세요"
+        autocomplete="off"
+        maxlength="200"
+        class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 dark:border-gray-600 dark:bg-gray-800"
+      />
+      <button
+        type="submit"
+        class="rounded-lg bg-brand px-4 py-2 font-medium text-white transition hover:bg-brand-dark"
+      >
+        추가
+      </button>
+    </form>
+
+    <!-- 필터 바 -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+      <div id="filters" class="flex gap-1" role="group" aria-label="필터">
+        <button data-filter="all"    class="filter-btn rounded-md px-3 py-1 transition">전체</button>
+        <button data-filter="active" class="filter-btn rounded-md px-3 py-1 transition">진행중</button>
+        <button data-filter="done"   class="filter-btn rounded-md px-3 py-1 transition">완료</button>
+      </div>
+      <span id="remaining" class="text-gray-500 dark:text-gray-400"></span>
+    </div>
+
+    <!-- 할 일 목록 -->
+    <ul id="todo-list" class="space-y-2"></ul>
+
+    <!-- 빈 목록 안내 -->
+    <p id="empty-msg" class="hidden py-10 text-center text-gray-400 dark:text-gray-500">
+      할 일이 없습니다. 위에서 추가해 보세요.
+    </p>
+
+    <!-- 푸터: 완료 항목 비우기 -->
+    <footer class="mt-6 flex justify-end">
+      <button
+        id="clear-completed"
+        type="button"
+        class="text-sm text-gray-500 underline-offset-2 transition hover:text-red-500 hover:underline dark:text-gray-400"
+      >
+        완료 항목 비우기
+      </button>
+    </footer>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

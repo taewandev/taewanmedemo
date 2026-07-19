@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(command -v jq)",
+      "Bash(jq --version)",
+      "Bash(command -v git)",
+      "Bash(git --version)"
+    ]
+  },
+  "outputStyle": "default"
+}
